@@ -516,7 +516,7 @@ NSDictionary *GLTFConvertExtensions(cgltf_extension *extensions, size_t count, N
     return buffers;
 }
 
-- (NSArray *)convertBufferViews {
+- (NSArray *)convertBufferViewsWithError:(NSError **)error {
     NSMutableArray *bufferViews = [NSMutableArray arrayWithCapacity:gltf->buffer_views_count];
 
     // If we have meshopt-encoded buffer views, we need somewhere to write their decoded data.
@@ -559,15 +559,21 @@ NSDictionary *GLTFConvertExtensions(cgltf_extension *extensions, size_t count, N
             meshopt.filter = (GLTFMeshoptCompressionFilter)mo->filter;
             bufferView.meshoptCompression = meshopt;
 
-            NSError *error = nil;
             NSMutableData *targetBufferData = mutableDatasForBuffers[bufferView.buffer.identifier];
             if (targetBufferData) {
+                if (bv->offset > targetBufferData.length || bv->size > targetBufferData.length - bv->offset) {
+                    if (error) {
+                        *error = [NSError errorWithDomain:GLTFErrorDomain code:GLTFErrorCodeInvalidGLTF
+                                                 userInfo:@{ NSLocalizedDescriptionKey : @"Meshopt view exceeds its destination buffer." }];
+                    }
+                    return nil;
+                }
                 uint8_t *targetBufferViewPtr = targetBufferData.mutableBytes + bufferView.offset;
-                GLTFMeshoptDecodeBufferView(bufferView, targetBufferViewPtr, &error);
+                if (!GLTFMeshoptDecodeBufferView(bufferView, targetBufferViewPtr, error)) return nil;
             } else {
                 // We don't have a fallback buffer, so we have nowhere to write our decoded data, so allocate some.
                 targetBufferData = [NSMutableData dataWithLength:bufferView.length];
-                GLTFMeshoptDecodeBufferView(bufferView, targetBufferData.mutableBytes, &error);
+                if (!GLTFMeshoptDecodeBufferView(bufferView, targetBufferData.mutableBytes, error)) return nil;
 
                 // Create a new ad-hoc buffer to wrap the buffer view's decompressed storage and patch the buffer view
                 GLTFBuffer *adhocBuffer = [[GLTFBuffer alloc] initWithData:targetBufferData];
@@ -1388,7 +1394,9 @@ NSDictionary *GLTFConvertExtensions(cgltf_extension *extensions, size_t count, N
     self.asset.extensions = GLTFConvertExtensions(meta->extensions, meta->extensions_count, nil);
     self.asset.extras = GLTFObjectFromExtras(gltf->json, meta->extras, nil);
     self.asset.buffers = [self convertBuffers];
-    self.asset.bufferViews = [self convertBufferViews];
+    NSArray *bufferViews = [self convertBufferViewsWithError:error];
+    if (!bufferViews) return NO;
+    self.asset.bufferViews = bufferViews;
     self.asset.accessors = [self convertAccessors];
     self.asset.samplers = [self convertTextureSamplers];
     self.asset.images = [self convertImages];

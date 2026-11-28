@@ -30,6 +30,10 @@
 		83C2C0992E959A5E001F1A9C /* GLTFAnimationHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83C2C0972E95996C001F1A9C /* GLTFAnimationHelpers.swift */; platformFilters = (ios, maccatalyst, macos, xros, ); };
 		83DA575726DEEAA9007B440E /* GLTFLogging.h in Headers */ = {isa = PBXBuildFile; fileRef = 83DA575526DEEAA9007B440E /* GLTFLogging.h */; };
 		83DB5F512992BA9800B0190E /* GLTFRealityKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83DB5F502992BA9800B0190E /* GLTFRealityKit.swift */; };
+		B42FDB047A6F453EEE425A7F /* vertexcodec.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 91B1F5A4180E8EF3F6DF9E09 /* vertexcodec.cpp */; };
+		D73F6AB481FCD3A215CCE3C4 /* indexcodec.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E8A4C3FFD97A703DC4F56A34 /* indexcodec.cpp */; };
+		F02CD166AB9AE69DCB9F1380 /* vertexfilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8E03455FB8BE5FFDFDFF9907 /* vertexfilter.cpp */; };
+		0EB4DCB3F576D59540EA0A07 /* LICENSE.meshoptimizer.txt in Resources */ = {isa = PBXBuildFile; fileRef = 12EAAA09F864C8442D9A5E7D /* LICENSE.meshoptimizer.txt */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -59,6 +63,11 @@
 		83C2C0972E95996C001F1A9C /* GLTFAnimationHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GLTFAnimationHelpers.swift; sourceTree = "<group>"; };
 		83DA575526DEEAA9007B440E /* GLTFLogging.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GLTFLogging.h; sourceTree = "<group>"; };
 		83DB5F502992BA9800B0190E /* GLTFRealityKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GLTFRealityKit.swift; sourceTree = "<group>"; };
+		E64F1DAE1860077F007C5083 /* meshoptimizer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = meshoptimizer.h; sourceTree = "<group>"; };
+		91B1F5A4180E8EF3F6DF9E09 /* vertexcodec.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = vertexcodec.cpp; sourceTree = "<group>"; };
+		E8A4C3FFD97A703DC4F56A34 /* indexcodec.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = indexcodec.cpp; sourceTree = "<group>"; };
+		8E03455FB8BE5FFDFDFF9907 /* vertexfilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = vertexfilter.cpp; sourceTree = "<group>"; };
+		12EAAA09F864C8442D9A5E7D /* LICENSE.meshoptimizer.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE.meshoptimizer.txt; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -137,6 +146,7 @@
 		8368059C277D3F6C00F3222A /* deps */ = {
 			isa = PBXGroup;
 			children = (
+				C91215C1B9CCB75820A5A47B /* meshoptimizer */,
 				83244B6E2ABA8C0E00ECA381 /* libktx */,
 				8368059D277D3F6C00F3222A /* cgltf */,
 			);
@@ -150,6 +160,18 @@
 				836805A1277D3F6C00F3222A /* cgltf.h */,
 			);
 			path = cgltf;
+			sourceTree = "<group>";
+		};
+		C91215C1B9CCB75820A5A47B /* meshoptimizer */ = {
+			isa = PBXGroup;
+			children = (
+				E64F1DAE1860077F007C5083 /* meshoptimizer.h */,
+				91B1F5A4180E8EF3F6DF9E09 /* vertexcodec.cpp */,
+				E8A4C3FFD97A703DC4F56A34 /* indexcodec.cpp */,
+				8E03455FB8BE5FFDFDFF9907 /* vertexfilter.cpp */,
+				12EAAA09F864C8442D9A5E7D /* LICENSE.meshoptimizer.txt */,
+			);
+			path = meshoptimizer;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -234,6 +256,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0EB4DCB3F576D59540EA0A07 /* LICENSE.meshoptimizer.txt in Resources */,
 				833A50CD2BDEC39700184DA8 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -245,6 +268,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F02CD166AB9AE69DCB9F1380 /* vertexfilter.cpp in Sources */,
+				D73F6AB481FCD3A215CCE3C4 /* indexcodec.cpp in Sources */,
+				B42FDB047A6F453EEE425A7F /* vertexcodec.cpp in Sources */,
 				83C2C0992E959A5E001F1A9C /* GLTFAnimationHelpers.swift in Sources */,
 				83244B6C2ABA517F00ECA381 /* GLTFKTX2Support.m in Sources */,
 				834AD60B25E1A3960010608A /* GLTFSceneKit.m in Sources */,
@@ -402,6 +428,8 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				DEAD_CODE_STRIPPING = YES;
 				DEFINES_MODULE = YES;
+				"HEADER_SEARCH_PATHS[sdk=macosx*]" = ("$(inherited)", "$(SRCROOT)/deps/libktx/ktx.xcframework/macos-arm64_x86_64/Headers");
+				"OTHER_LDFLAGS[sdk=macosx*]" = ("$(inherited)", "\"$(SRCROOT)/deps/libktx/ktx.xcframework/macos-arm64_x86_64/libktx.a\"", "-lc++");
 				DEVELOPMENT_TEAM = "";
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
@@ -436,6 +464,8 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				DEAD_CODE_STRIPPING = YES;
 				DEFINES_MODULE = YES;
+				"HEADER_SEARCH_PATHS[sdk=macosx*]" = ("$(inherited)", "$(SRCROOT)/deps/libktx/ktx.xcframework/macos-arm64_x86_64/Headers");
+				"OTHER_LDFLAGS[sdk=macosx*]" = ("$(inherited)", "\"$(SRCROOT)/deps/libktx/ktx.xcframework/macos-arm64_x86_64/libktx.a\"", "-lc++");
 				DEVELOPMENT_TEAM = "";
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
